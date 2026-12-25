@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam Portal — Schedule</title>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <!-- sidebar, topbar, cards, tables and buttons come from the student dashboard -->
+  <link rel="stylesheet" href="../studentdashboard/studentdashboard.css">
+  <!-- date tiles and focus outlines come from My Exams -->
+  <link rel="stylesheet" href="../myexams/myexams.css">
+  <link rel="stylesheet" href="schedule.css">
+</head>
+<body>
+  <!-- hidden checkbox: remembers whether the sidebar is collapsed / opened -->
+  <input type="checkbox" id="menu-toggle" class="menu-toggle">
+
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="../studentdashboard/studentdashboard.html" class="logo">
+          <span class="brand">E</span>
+          <span class="logo-text">Exam Portal</span>
+        </a>
+        <label for="menu-toggle" class="menu-btn" title="Toggle menu"><i class="bx bx-menu"></i></label>
+        <label for="menu-toggle" class="sidebar-close" title="Close menu"><i class="bx bx-x"></i></label>
+      </div>
+      <ul class="nav">
+        <li><a href="../studentdashboard/studentdashboard.html" title="Dashboard"><i class="bx bxs-grid-alt"></i><span>Dashboard</span></a></li>
+        <li><a href="../myexams/myexams.html" title="My Exams"><i class="bx bx-book-open"></i><span>My Exams</span></a></li>
+        <li><a href="../results/results.html" title="Results"><i class="bx bx-bar-chart-alt-2"></i><span>Results</span></a></li>
+        <li><a href="schedule.html" class="active" aria-current="page" title="Schedule"><i class="bx bx-calendar"></i><span>Schedule</span></a></li>
+        <li><a href="../profile/profile.html" title="Profile"><i class="bx bx-user"></i><span>Profile</span></a></li>
+        <li class="nav-bottom"><a href="../loginand%20registartion/login.html" title="Logout" onclick="localStorage.removeItem('user')"><i class="bx bx-log-out"></i><span>Logout</span></a></li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1>Schedule</h1>
+          <p id="summary"></p>
+        </div>
+        <div class="topbar-right">
+          <a href="#" class="icon-btn" aria-label="Notifications"><i class="bx bx-bell"></i><span class="dot"></span></a>
+          <div class="profile">
+            <div class="avatar" id="avatar"></div>
+            <div class="profile-text">
+              <p class="name" id="studentName"></p>
+              <p class="role" id="studentRole"></p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="schedule-grid">
+        <!-- Month calendar -->
+        <div class="card">
+          <div class="card-header">
+            <h2 id="monthTitle" aria-live="polite"></h2>
+            <div class="month-buttons">
+              <button type="button" class="btn small outline" id="todayBtn">Today</button>
+              <button type="button" class="icon-btn" id="previousMonth" aria-label="Previous month"><i class="bx bx-chevron-left"></i></button>
+              <button type="button" class="icon-btn" id="nextMonth" aria-label="Next month"><i class="bx bx-chevron-right"></i></button>
+            </div>
+          </div>
+          <div class="weekdays" id="weekdays" aria-hidden="true"></div>
+          <div class="calendar" id="calendar"></div>
+          <ul class="legend">
+            <li><span class="key live"></span>Live</li>
+            <li><span class="key scheduled"></span>Scheduled</li>
+            <li><span class="key completed"></span>Completed</li>
+          </ul>
+        </div>
+
+        <!-- The same month as a list -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Exams this month</h2>
+          </div>
+          <ul class="agenda" id="agenda"></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="schedule.js"></script>
+</body>
+</html>

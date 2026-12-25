@@ -1,0 +1,32 @@
+/* Exam results page.
+   Layout, sidebar, cards and tables come from teacherdashboard.css;
+   this file only adds the exam picker and the score bar. */
+
+.picker-card { margin-bottom: 24px; }
+.picker-card label { display: block; margin-bottom: 7px; font-size: 14px; font-weight: 700; }
+.picker-card p { margin: 10px 0 0; font-size: 14px; }
+
+select {
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+select:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+#examSelect { width: 100%; max-width: 480px; }
+
+td { font-variant-numeric: tabular-nums; }
+
+.score { display: flex; align-items: center; gap: 12px; }
+.score .progress { width: 110px; }
+.score strong { min-width: 40px; text-align: right; }
+
+@media (max-width: 640px) {
+  .score .progress { width: 70px; }
+}

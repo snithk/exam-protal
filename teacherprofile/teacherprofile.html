@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam Portal — Teacher Profile</title>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <!-- same layout, colours and buttons as the teacher dashboard -->
+  <link rel="stylesheet" href="../teacherdashboard/teacherdashboard.css">
+  <!-- dialog styles come from My Exams, profile cards and forms from the student Profile -->
+  <link rel="stylesheet" href="../myexams/myexams.css">
+  <link rel="stylesheet" href="../profile/profile.css">
+  <link rel="stylesheet" href="teacherprofile.css">
+</head>
+<body>
+  <!-- hidden checkbox that remembers if the sidebar is open/closed -->
+  <input type="checkbox" id="menu-toggle" class="menu-toggle">
+
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="brand">E</div>
+          <span>Exam Portal</span>
+        </div>
+        <label for="menu-toggle" class="menu-btn" title="Toggle menu"><i class="bx bx-menu"></i></label>
+        <label for="menu-toggle" class="sidebar-close" title="Close menu"><i class="bx bx-x"></i></label>
+      </div>
+      <ul class="nav">
+        <li><a href="../teacherdashboard/teacherdashboard.html" title="Dashboard"><i class="bx bxs-grid-alt"></i><span>Dashboard</span></a></li>
+        <li><a href="../createexam/createexam.html" title="Create Exam"><i class="bx bx-plus-circle"></i><span>Create Exam</span></a></li>
+        <li><a href="#" title="Question Bank"><i class="bx bx-list-plus"></i><span>Question Bank</span></a></li>
+        <li><a href="#" title="Students"><i class="bx bx-group"></i><span>Students</span></a></li>
+        <li><a href="../teacherresults/teacherresults.html" title="Results"><i class="bx bx-bar-chart-alt-2"></i><span>Results</span></a></li>
+        <li><a href="teacherprofile.html" class="active" aria-current="page" title="Profile"><i class="bx bx-user"></i><span>Profile</span></a></li>
+      </ul>
+      <ul class="nav nav-bottom">
+        <li><a href="../loginand%20registartion/login.html" title="Logout" onclick="localStorage.removeItem('user')"><i class="bx bx-log-out"></i><span>Logout</span></a></li>
+      </ul>
+    </aside>
+
+    <!-- dark layer on mobile; clicking it closes the sidebar -->
+    <label for="menu-toggle" class="backdrop"></label>
+
+    <!-- Main content -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1>Profile</h1>
+          <p>Your details as registered with the college.</p>
+        </div>
+        <div class="topbar-right">
+          <div class="profile">
+            <div class="avatar" id="avatar"></div>
+            <div>
+              <p class="name" id="teacherName"></p>
+              <p class="role" id="teacherRole"></p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="card profile-banner">
+        <div class="avatar" id="bannerAvatar"></div>
+        <div class="banner-text">
+          <h2 id="bannerName"></h2>
+          <p class="muted" id="bannerInfo"></p>
+        </div>
+        <div class="account-buttons">
+          <button type="button" class="btn" id="editBtn"><i class="bx bx-edit"></i>Edit details</button>
+          <button type="button" class="btn outline" id="passwordBtn"><i class="bx bx-lock-alt"></i>Change password</button>
+        </div>
+      </section>
+
+      <p class="message" id="message" role="status"></p>
+
+      <section class="profile-grid">
+        <div class="card">
+          <div class="card-header"><h2>Personal details</h2></div>
+          <dl class="details" id="personalDetails"></dl>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>Teaching details</h2></div>
+          <dl class="details" id="teachingDetails"></dl>
+        </div>
+      </section>
+
+      <p class="muted profile-note">Your email cannot be changed. To correct your employee ID or branch, contact the exam office.</p>
+    </main>
+  </div>
+
+  <dialog class="exam-dialog" id="detailsDialog" aria-labelledby="detailsDialogTitle">
+    <div class="dialog-header">
+      <h2 id="detailsDialogTitle">Edit details</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close"><i class="bx bx-x"></i></button>
+    </div>
+    <form class="edit-form" id="detailsForm" novalidate>
+      <div class="field">
+        <label for="nameInput">Full name</label>
+        <input type="text" autocomplete="name" id="nameInput" aria-describedby="nameInputError">
+        <small class="error" id="nameInputError" role="alert"></small>
+      </div>
+      <div class="field">
+        <label for="phoneInput">Phone number</label>
+        <input type="tel" autocomplete="tel" id="phoneInput" aria-describedby="phoneInputError">
+        <small class="error" id="phoneInputError" role="alert"></small>
+      </div>
+      <div class="field">
+        <label for="subjectInput">Subject</label>
+        <input type="text" id="subjectInput" aria-describedby="subjectInputError">
+        <small class="error" id="subjectInputError" role="alert"></small>
+      </div>
+      <div class="field">
+        <label for="qualificationInput">Qualification</label>
+        <!-- same values as the teacher registration page -->
+        <select id="qualificationInput" aria-describedby="qualificationInputError">
+          <option value="" disabled>Select qualification</option>
+          <option value="btech">B.Tech / B.E.</option>
+          <option value="mtech">M.Tech / M.E.</option>
+          <option value="mca">MCA / M.Sc</option>
+          <option value="phd">PhD</option>
+        </select>
+        <small class="error" id="qualificationInputError" role="alert"></small>
+      </div>
+      <div class="field">
+        <label for="experienceInput">Experience (years)</label>
+        <input type="number" min="0" max="50" step="1" id="experienceInput" aria-describedby="experienceInputError">
+        <small class="error" id="experienceInputError" role="alert"></small>
+      </div>
+      <div class="form-buttons">
+        <button type="button" class="btn outline" data-close>Cancel</button>
+        <button type="submit" class="btn">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="exam-dialog" id="passwordDialog" aria-labelledby="passwordDialogTitle">
+    <div class="dialog-header">
+      <h2 id="passwordDialogTitle">Change password</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close"><i class="bx bx-x"></i></button>
+    </div>
+    <form class="edit-form" id="passwordForm" novalidate>
+      <div class="field">
+        <label for="currentPassword">Current password</label>
+        <input type="password" id="currentPassword" autocomplete="current-password" aria-describedby="currentPasswordError">
+        <small class="error" id="currentPasswordError" role="alert"></small>
+      </div>
+      <div class="field">
+        <label for="newPassword">New password</label>
+        <input type="password" id="newPassword" autocomplete="new-password" aria-describedby="newPasswordError">
+        <small class="error" id="newPasswordError" role="alert"></small>
+      </div>
+      <div class="field">
+        <label for="confirmPassword">Confirm new password</label>
+        <input type="password" id="confirmPassword" autocomplete="new-password" aria-describedby="confirmPasswordError">
+        <small class="error" id="confirmPasswordError" role="alert"></small>
+      </div>
+      <div class="form-buttons">
+        <button type="button" class="btn outline" data-close>Cancel</button>
+        <button type="submit" class="btn">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="teacherprofile.js"></script>
+</body>
+</html>

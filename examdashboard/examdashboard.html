@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam Portal — Exam</title>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="examdashboard.css">
+</head>
+<body>
+
+  <!-- Exam header -->
+  <header class="exam-header">
+    <div class="exam-title">
+      <div class="brand">E</div>
+      <div>
+        <h1 id="examTitle">Loading exam…</h1>
+        <p id="examInfo"></p>
+      </div>
+    </div>
+    <!-- hidden until the exam is allowed to start -->
+    <div class="header-right" id="headerRight" hidden>
+      <div class="timer" id="timer" role="timer" aria-live="off">
+        <i class="bx bx-time-five"></i>
+        <span id="timeLeft"></span>
+        <small>left</small>
+      </div>
+      <button type="button" class="btn" id="submitBtn">Submit exam</button>
+    </div>
+  </header>
+
+  <!-- Shown instead of the exam: not started, ended, already submitted, not found, submitted -->
+  <section class="exam-message" id="examMessage" hidden>
+    <div class="message-icon" id="messageIcon"><i class="bx bx-info-circle"></i></div>
+    <h2 id="messageTitle"></h2>
+    <p id="messageText"></p>
+    <div class="message-score" id="messageScore" hidden></div>
+    <a href="../myexams/myexams.html" class="btn">Back to My Exams</a>
+  </section>
+
+  <div class="exam-layout" id="examArea" hidden>
+
+    <!-- Question area -->
+    <main class="question-card">
+      <div class="question-top">
+        <span class="q-number" id="questionNumber"></span>
+        <span class="q-marks" id="questionMarks"></span>
+      </div>
+
+      <h2 class="question" id="questionText"></h2>
+
+      <form class="options" id="options"></form>
+
+      <div class="question-actions">
+        <div class="left">
+          <a href="#" class="btn outline" id="previousBtn"><i class="bx bx-chevron-left"></i>Previous</a>
+          <a href="#" class="btn plain" id="clearBtn"><i class="bx bx-eraser"></i>Clear</a>
+        </div>
+        <div class="right">
+          <a href="#" class="btn ghost" id="reviewBtn"><i class="bx bx-bookmark"></i>Mark for review</a>
+          <a href="#" class="btn" id="saveBtn">Save &amp; next<i class="bx bx-chevron-right"></i></a>
+        </div>
+      </div>
+    </main>
+
+    <!-- Question palette -->
+    <aside class="palette-card">
+      <div class="student">
+        <div class="avatar" id="avatar"></div>
+        <div>
+          <p class="name" id="studentName"></p>
+          <p class="muted" id="rollNo"></p>
+        </div>
+      </div>
+
+      <h3>Questions</h3>
+      <div class="palette" id="palette"></div>
+
+      <ul class="legend" id="legend"></ul>
+
+      <div class="instructions">
+        <h3><i class="bx bx-info-circle"></i>Instructions</h3>
+        <ul id="instructionList"></ul>
+      </div>
+    </aside>
+  </div>
+
+  <!-- "Are you sure?" before a manual submit -->
+  <dialog class="confirm-dialog" id="confirmDialog" aria-labelledby="confirmTitle">
+    <h2 id="confirmTitle">Submit exam?</h2>
+    <p id="confirmText"></p>
+    <p class="muted">You cannot change your answers after submitting.</p>
+    <div class="dialog-buttons">
+      <button type="button" class="btn outline" id="cancelSubmitBtn">Keep working</button>
+      <button type="button" class="btn" id="confirmSubmitBtn">Submit</button>
+    </div>
+  </dialog>
+
+  <script src="examdashboard.js"></script>
+</body>
+</html>

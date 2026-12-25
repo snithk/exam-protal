@@ -1,0 +1,200 @@
+/* Only what My Exams adds on top of studentdashboard.css */
+
+/* ---------- Live exam ---------- */
+.live-exam {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+  padding: 26px 28px;
+  border-radius: 14px;
+  background: var(--nav-bg);
+  color: #fff;
+}
+
+.live-exam h2 { margin: 0 0 6px; font-size: 22px; }
+.live-exam p { margin: 0; }
+.exam-name { white-space: nowrap; }
+.live-info { color: #c7d2fe; font-size: 14px; }
+
+.live-exam .live-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: #86efac;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.live-exam .btn {
+  height: 44px;
+  padding: 0 20px;
+  flex-shrink: 0;
+  border-color: #fff;
+  background: #fff;
+  color: var(--primary-dark);
+}
+.live-exam .btn:hover { background: var(--primary-soft); }
+/* already submitted: looks like a button but does nothing */
+.live-exam .btn.submitted { border-color: #86efac; background: transparent; color: #86efac; cursor: default; }
+.live-exam .btn i { font-size: 20px; }
+
+/* No exams for this branch and year */
+.no-exams {
+  margin-bottom: 28px;
+  padding: 32px 24px;
+  text-align: center;
+}
+.no-exams i { font-size: 36px; color: var(--primary); }
+.no-exams p { margin: 8px 0 0; font-weight: 700; }
+.no-exams p.muted { font-weight: 400; font-size: 14px; }
+
+.exam-card .badge { margin-top: 8px; }
+.badge.neutral { background: #f3f4f6; color: #4b5563; }
+
+/* ---------- Coming up ---------- */
+.exam-section { margin-bottom: 28px; }
+.section-title { margin: 0 0 14px; font-size: 17px; }
+
+.exam-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.exam-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.exam-card-text { flex: 1; min-width: 0; }
+.exam-card h3 { margin: 0 0 4px; font-size: 16px; }
+.exam-card p { margin: 0; font-size: 14px; }
+
+.date-tile {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  line-height: 1.15;
+}
+.date-tile strong { font-size: 20px; }
+.date-tile span { font-size: 13px; }
+
+/* ---------- Completed ---------- */
+.filters { display: flex; gap: 10px; }
+
+.search { position: relative; }
+.search i {
+  position: absolute;
+  top: 50%;
+  left: 11px;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.filters input,
+.filters select {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+}
+.filters input { width: 220px; padding-left: 36px; }
+.filters input::placeholder { color: var(--muted); }
+
+.score {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.score .progress { width: 110px; }
+.score strong { min-width: 36px; text-align: right; font-variant-numeric: tabular-nums; }
+
+.empty { margin: 0; padding: 20px 0; color: var(--muted); font-size: 14px; }
+
+/* ---------- Details dialog ---------- */
+.exam-dialog {
+  width: min(460px, calc(100vw - 32px));
+  padding: 24px;
+  border: 0;
+  border-radius: 14px;
+  color: var(--text);
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.3);
+}
+.exam-dialog::backdrop { background: rgba(15, 23, 42, 0.5); }
+
+.dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.dialog-header h2 { margin: 0 0 4px; font-size: 19px; }
+.dialog-header p { margin: 0; font-size: 14px; }
+.dialog-header .icon-btn { width: 36px; height: 36px; padding: 0; cursor: pointer; }
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+  padding: 16px 0;
+  border: solid var(--border);
+  border-width: 1px 0;
+}
+.facts dt { font-size: 13px; color: var(--muted); }
+.facts dd { margin: 2px 0 0; font-weight: 700; }
+
+.exam-dialog h3 { margin: 0 0 8px; font-size: 15px; }
+.exam-dialog ul { margin: 0; padding-left: 20px; font-size: 14px; }
+.exam-dialog li { margin-bottom: 4px; }
+
+/* ---------- Keyboard focus ---------- */
+.main a:focus-visible,
+.main button:focus-visible,
+.main input:focus-visible,
+.main select:focus-visible,
+.exam-dialog button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.live-exam .btn:focus-visible { outline-color: #fff; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .exam-cards { grid-template-columns: 1fr; gap: 12px; }
+}
+
+@media (max-width: 640px) {
+  .live-exam { flex-direction: column; align-items: stretch; gap: 18px; padding: 20px; }
+  .live-exam h2 { font-size: 19px; }
+  .exam-card { flex-wrap: wrap; }
+  .exam-card .btn { width: 100%; }
+  .completed-header { flex-direction: column; align-items: stretch; }
+  .filters { flex-direction: column; }
+  .filters input { width: 100%; }
+  .score .progress { width: 70px; }
+}

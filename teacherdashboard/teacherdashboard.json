@@ -1,0 +1,125 @@
+{
+  "teacher": {
+    "name": "Priya Sharma",
+    "title": "Prof.",
+    "role": "Assistant Professor",
+    "subject": "Operating Systems",
+    "examsThisWeek": 2,
+    "papersToGrade": 23
+  },
+  "stats": [
+    {
+      "label": "Exams created",
+      "value": "18",
+      "icon": "bx-file",
+      "color": ""
+    },
+    {
+      "label": "My students",
+      "value": "146",
+      "icon": "bx-group",
+      "color": "green"
+    },
+    {
+      "label": "To grade",
+      "value": 23,
+      "icon": "bx-edit",
+      "color": "orange"
+    },
+    {
+      "label": "Class average",
+      "value": "74%",
+      "icon": "bx-line-chart",
+      "color": "red"
+    }
+  ],
+  "exams": [
+    {
+      "exam": "OS Mid-2",
+      "className": "III CSE-A",
+      "date": "Today, 10:00 AM",
+      "questions": 30,
+      "status": "Live"
+    },
+    {
+      "exam": "OS Mid-2",
+      "className": "III CSE-B",
+      "date": "15 Dec, 11:00 AM",
+      "questions": 30,
+      "status": "Scheduled"
+    },
+    {
+      "exam": "OS Quiz",
+      "className": "III IT-A",
+      "date": "—",
+      "questions": 15,
+      "status": "Draft"
+    },
+    {
+      "exam": "OS Mid-1",
+      "className": "III CSE-A",
+      "date": "28 Nov",
+      "questions": 15,
+      "status": "Grading"
+    }
+  ],
+  "quickActions": [
+    {
+      "label": "New exam",
+      "icon": "bx-plus-circle"
+    },
+    {
+      "label": "Add questions",
+      "icon": "bx-list-plus"
+    },
+    {
+      "label": "Grade papers",
+      "icon": "bx-edit"
+    },
+    {
+      "label": "Export results",
+      "icon": "bx-export"
+    }
+  ],
+  "submissions": [
+    {
+      "student": "Anjali Verma",
+      "exam": "OS Mid-1",
+      "submitted": "10 min ago",
+      "score": 27,
+      "total": 30
+    },
+    {
+      "student": "Ravi Kumar",
+      "exam": "OS Mid-1",
+      "submitted": "25 min ago",
+      "score": 24,
+      "total": 30
+    },
+    {
+      "student": "Mohammed Shaik",
+      "exam": "OS Mid-1",
+      "submitted": "1 hour ago",
+      "score": null,
+      "total": 30
+    }
+  ],
+  "classPerformance": [
+    {
+      "className": "III CSE-A",
+      "average": 81
+    },
+    {
+      "className": "III CSE-B",
+      "average": 73
+    },
+    {
+      "className": "III IT-A",
+      "average": 68
+    },
+    {
+      "className": "III AI & DS-A",
+      "average": 59
+    }
+  ]
+}

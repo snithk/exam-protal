@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam Portal — Teacher Dashboard</title>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="teacherdashboard.css">
+</head>
+<body>
+  <!-- hidden checkbox that remembers if the sidebar is open/closed -->
+
+  <input type="checkbox" id="menu-toggle" class="menu-toggle">
+
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="brand">E</div>
+          <span>Exam Portal</span>
+        </div>
+        <label for="menu-toggle" class="menu-btn" title="Toggle menu"><i class="bx bx-menu"></i></label>
+        <label for="menu-toggle" class="sidebar-close" title="Close menu"><i class="bx bx-x"></i></label>
+      </div>
+      <ul class="nav">
+        <li><a href="#" class="active" title="Dashboard"><i class="bx bxs-grid-alt"></i><span>Dashboard</span></a></li>
+        <li><a href="../createexam/createexam.html" title="Create Exam"><i class="bx bx-plus-circle"></i><span>Create Exam</span></a></li>
+
+        <li><a href="#" title="Question Bank"><i class="bx bx-list-plus"></i><span>Question Bank</span></a></li>
+        <li><a href="#" title="Students"><i class="bx bx-group"></i><span>Students</span></a></li>
+        <li><a href="../teacherresults/teacherresults.html" title="Results"><i class="bx bx-bar-chart-alt-2"></i><span>Results</span></a></li>
+        <li><a href="../teacherprofile/teacherprofile.html" title="Profile"><i class="bx bx-user"></i><span>Profile</span></a></li>
+      </ul>
+      <ul class="nav nav-bottom">
+        <li><a href="../loginand%20registartion/login.html" title="Logout" onclick="localStorage.removeItem('user')"><i class="bx bx-log-out"></i><span>Logout</span></a></li>
+      </ul>
+    </aside>
+
+    <!-- dark layer on mobile; clicking it closes the sidebar -->
+    <label for="menu-toggle" class="backdrop"></label>
+
+    <!-- Main content -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="welcome"></h1>
+          <p id="summary"></p>
+        </div>
+        <div class="topbar-right">
+          <a href="../createexam/createexam.html" class="btn"><i class="bx bx-plus"></i>Create exam</a>
+          <div class="profile">
+            <div class="avatar" id="avatar"></div>
+            <div>
+              <p class="name" id="teacherName"></p>
+              <p class="role" id="teacherRole"></p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Stats -->
+      <section class="stats" id="stats"></section>
+
+      <section class="grid-2">
+        <!-- My exams -->
+        <div class="card">
+          <div class="card-header">
+            <h2>My exams</h2>
+            <a href="#">View all</a>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Exam</th>
+                  <th>Class</th>
+                  <th>Starts</th>
+                  <th>Questions</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="examRows"></tbody>
+            </table>
+          </div>
+          <p class="muted empty-exams" id="noExams" hidden>
+            You haven't created any exams yet. <a href="../createexam/createexam.html">Create your first exam</a>
+          </p>
+        </div>
+
+        <!-- Quick actions -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Quick actions</h2>
+          </div>
+          <div class="actions" id="quickActions"></div>
+        </div>
+      </section>
+
+      <section class="grid-2">
+        <!-- Recent submissions -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Recent submissions</h2>
+            <a href="../teacherresults/teacherresults.html">View all</a>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Exam</th>
+                  <th>Submitted</th>
+                  <th>Score</th>
+                </tr>
+              </thead>
+              <tbody id="submissionRows"></tbody>
+            </table>
+          </div>
+          <p class="muted empty-exams" id="noSubmissions" hidden>No one has submitted your exams yet.</p>
+        </div>
+
+        <!-- Class performance -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Class performance</h2>
+          </div>
+          <div class="bars" id="classBars"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="teacherdashboard.js"></script>
+</body>
+</html>

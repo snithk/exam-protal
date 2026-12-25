@@ -1,0 +1,142 @@
+{
+  "adminProfile": {
+    "name": "Admin",
+    "initials": "AD", 
+    "role": "Administrator"
+  },
+  "stats": [
+    {
+      "label": "Total students",
+      "value": "1,240",
+      "icon": "bx-group",
+      "color": ""
+    },
+    {
+      "label": "Total teachers",
+      "value": "48",
+      "icon": "bx-chalkboard",
+      "color": "green"
+    },
+    {
+      "label": "Exams this month",
+      "value": "96",
+      "icon": "bx-file",
+      "color": "orange"
+    },
+    {
+      "label": "Pending approvals",
+      "value": "5",
+      "icon": "bx-user-check",
+      "color": "red"
+    }
+  ],
+  "teacherApprovals": [
+    {
+      "name": "Neha Reddy",
+      "email": "neha@teacher.college.edu",
+      "employeeId": "TCH1031",
+      "department": "ECE",
+      "qualification": "M.Tech"
+    },
+    {
+      "name": "Arjun Joshi",
+      "email": "arjun@teacher.college.edu",
+      "employeeId": "TCH1032",
+      "department": "CSE",
+      "qualification": "M.Tech"
+    },
+    {
+      "name": "Fatima Khan",
+      "email": "fatima@teacher.college.edu",
+      "employeeId": "TCH1033",
+      "department": "AI & DS",
+      "qualification": "PhD"
+    }
+  ],
+  "departments": [
+    {
+      "name": "CSE",
+      "students": 320
+    },
+    {
+      "name": "ECE",
+      "students": 230
+    },
+    {
+      "name": "IT",
+      "students": 190
+    },
+    {
+      "name": "AI & DS",
+      "students": 180
+    },
+    {
+      "name": "Mechanical",
+      "students": 120
+    },
+    {
+      "name": "EEE",
+      "students": 100
+    },
+    {
+      "name": "Civil",
+      "students": 60
+    },
+    {
+      "name": "Chemical",
+      "students": 40
+    }
+  ],
+  "recentExams": [
+    {
+      "subject": "Operating Systems",
+      "exam": "Mid-2",
+      "teacher": "Priya Sharma",
+      "className": "III CSE-A",
+      "date": "Today",
+      "status": "Live"
+    },
+    {
+      "subject": "DBMS",
+      "exam": "Mid-2",
+      "teacher": "Rahul Mehta",
+      "className": "III CSE-A, III CSE-B",
+      "date": "14 Dec",
+      "status": "Scheduled"
+    },
+    {
+      "subject": "Signals and Systems",
+      "exam": "Mid-1",
+      "teacher": "Sara Thomas",
+      "className": "II ECE-A",
+      "date": "8 Dec",
+      "status": "Completed"
+    }
+  ],
+  "activities": [
+    {
+      "highlight": "12 new students",
+      "text": "registered",
+      "time": "30 min ago",
+      "color": ""
+    },
+    {
+      "highlight": "Priya Sharma",
+      "text": "published Operating Systems Mid-2",
+      "time": "1 hour ago",
+      "color": "green"
+    },
+    {
+      "highlight": "3 teachers",
+      "text": "waiting for approval",
+      "time": "3 hours ago",
+      "color": "orange"
+    },
+    {
+      "highlight": "DBMS lab internal results",
+      "text": "published",
+      "time": "Yesterday",
+      "color": ""
+    }
+  ]
+}

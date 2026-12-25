@@ -1,0 +1,122 @@
+/* Only what Schedule adds on top of studentdashboard.css and myexams.css */
+
+.schedule-grid {
+  display: grid;
+  grid-template-columns: 5fr 3fr;
+  align-items: start;
+  gap: 20px;
+}
+
+/* ---------- Calendar ---------- */
+.month-buttons { display: flex; align-items: center; gap: 8px; }
+.month-buttons .icon-btn { width: 32px; height: 32px; padding: 0; border-radius: 8px; cursor: pointer; }
+.month-buttons .icon-btn:hover { background: var(--primary-soft); color: var(--primary); }
+
+.weekdays,
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.weekdays span {
+  padding: 0 8px 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* the calendar draws the top and left lines, each day draws its right and bottom */
+.calendar {
+  overflow: hidden;
+  border: solid var(--border);
+  border-width: 1px 0 0 1px;
+  border-radius: 10px;
+}
+
+.day {
+  min-height: 92px;
+  padding: 6px;
+  border: solid var(--border);
+  border-width: 0 1px 1px 0;
+}
+.empty-day { background: var(--bg); }
+
+.day-number {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 13px;
+}
+.today .day-number { background: var(--primary); color: #fff; font-weight: 700; }
+
+.event {
+  display: block;
+  margin-top: 4px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.event span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.event.live { background: var(--success-soft); color: var(--success); }
+.event.scheduled { background: var(--primary-soft); color: var(--primary-dark); }
+.event.completed { background: #f3f4f6; color: #4b5563; }
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 13px;
+}
+.legend li { display: flex; align-items: center; gap: 6px; }
+
+.key { width: 10px; height: 10px; border-radius: 50%; }
+.key.live { background: var(--success); }
+.key.scheduled { background: var(--primary); }
+.key.completed { background: #9ca3af; }
+
+/* ---------- List of exams ---------- */
+.agenda { margin: 0; padding: 0; list-style: none; }
+
+.agenda li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+.agenda li:first-child { padding-top: 0; }
+.agenda li:last-child { padding-bottom: 0; border-bottom: 0; }
+
+.agenda-text { flex: 1; min-width: 0; }
+.agenda h3 { margin: 0 0 4px; font-size: 15px; }
+.agenda p { margin: 0 0 8px; font-size: 13px; }
+
+.badge.neutral { background: #f3f4f6; color: #4b5563; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1279px) {
+  .schedule-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* phones: exams become dots, the list below has the details */
+@media (max-width: 640px) {
+  .weekdays span { padding: 0 0 8px; text-align: center; font-size: 12px; }
+  .day { min-height: 50px; padding: 4px 0; text-align: center; }
+  .day-number { margin: 0 auto; }
+  .event { display: inline-block; width: 8px; height: 8px; margin: 2px 1px 0; padding: 0; border-radius: 50%; }
+  .event span { display: none; }
+  .event.live { background: var(--success); }
+  .event.scheduled { background: var(--primary); }
+  .event.completed { background: #9ca3af; }
+}

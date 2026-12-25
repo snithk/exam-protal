@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam Portal — Create Exam</title>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <!-- same layout, colours and buttons as the teacher dashboard -->
+  <link rel="stylesheet" href="../teacherdashboard/teacherdashboard.css">
+  <link rel="stylesheet" href="createexam.css">
+</head>
+<body>
+  <!-- hidden checkbox that remembers if the sidebar is open/closed -->
+  <input type="checkbox" id="menu-toggle" class="menu-toggle">
+
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="brand">E</div>
+          <span>Exam Portal</span>
+        </div>
+        <label for="menu-toggle" class="menu-btn" title="Toggle menu"><i class="bx bx-menu"></i></label>
+        <label for="menu-toggle" class="sidebar-close" title="Close menu"><i class="bx bx-x"></i></label>
+      </div>
+      <ul class="nav">
+        <li><a href="../teacherdashboard/teacherdashboard.html" title="Dashboard"><i class="bx bxs-grid-alt"></i><span>Dashboard</span></a></li>
+        <li><a href="createexam.html" class="active" aria-current="page" title="Create Exam"><i class="bx bx-plus-circle"></i><span>Create Exam</span></a></li>
+        <li><a href="#" title="Question Bank"><i class="bx bx-list-plus"></i><span>Question Bank</span></a></li>
+        <li><a href="#" title="Students"><i class="bx bx-group"></i><span>Students</span></a></li>
+        <li><a href="../teacherresults/teacherresults.html" title="Results"><i class="bx bx-bar-chart-alt-2"></i><span>Results</span></a></li>
+        <li><a href="../teacherprofile/teacherprofile.html" title="Profile"><i class="bx bx-user"></i><span>Profile</span></a></li>
+      </ul>
+      <ul class="nav nav-bottom">
+        <li><a href="../loginand%20registartion/login.html" title="Logout" onclick="localStorage.removeItem('user')"><i class="bx bx-log-out"></i><span>Logout</span></a></li>
+      </ul>
+    </aside>
+
+    <!-- dark layer on mobile; clicking it closes the sidebar -->
+    <label for="menu-toggle" class="backdrop"></label>
+
+    <!-- Main content -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1>Create exam</h1>
+          <p>Students in the branch and year you choose will see this exam.</p>
+        </div>
+        <div class="topbar-right">
+          <div class="profile">
+            <div class="avatar" id="avatar"></div>
+            <div>
+              <p class="name" id="teacherName"></p>
+              <p class="role" id="teacherRole"></p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <form id="examForm" novalidate>
+
+        <!-- Exam details -->
+        <section class="card form-card">
+          <div class="card-header">
+            <h2>Exam details</h2>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="title">Exam title</label>
+              <input id="title" type="text" placeholder="e.g. Mid-2">
+              <small class="error"></small>
+            </div>
+
+            <div class="field">
+              <label for="subject">Subject</label>
+              <input id="subject" type="text" placeholder="e.g. Operating Systems">
+              <small class="error"></small>
+            </div>
+
+            <!-- same values as the student registration page, so the exam matches the students -->
+            <div class="field">
+              <label for="branch">Branch</label>
+              <select id="branch">
+                <option value="" selected disabled>Select branch</option>
+                <option value="CSE">Computer Science (CSE)</option>
+                <option value="IT">Information Technology (IT)</option>
+                <option value="ECE">Electronics &amp; Communication (ECE)</option>
+                <option value="EEE">Electrical &amp; Electronics (EEE)</option>
+                <option value="MECH">Mechanical (MECH)</option>
+                <option value="CIVIL">Civil (CIVIL)</option>
+                <option value="CHEM">Chemical (CHEM)</option>
+                <option value="AIDS">AI &amp; Data Science (AI&amp;DS)</option>
+              </select>
+              <small class="error"></small>
+            </div>
+
+            <div class="field">
+              <label for="year">Year</label>
+              <select id="year">
+                <option value="" selected disabled>Select year</option>
+                <option value="1">1st year</option>
+                <option value="2">2nd year</option>
+                <option value="3">3rd year</option>
+                <option value="4">4th year</option>
+              </select>
+              <small class="error"></small>
+            </div>
+
+            <div class="field">
+              <label for="examDate">Exam date</label>
+              <input id="examDate" type="date">
+              <small class="error"></small>
+            </div>
+
+            <div class="field">
+              <label for="startTime">Start time</label>
+              <input id="startTime" type="time">
+              <small class="error"></small>
+            </div>
+
+            <div class="field">
+              <label for="duration">Duration (minutes)</label>
+              <input id="duration" type="number" min="1" step="1" placeholder="e.g. 60">
+              <small class="error"></small>
+            </div>
+
+            <div class="field">
+              <label for="totalMarks">Total marks</label>
+              <input id="totalMarks" type="number" value="0" readonly tabindex="-1">
+              <small class="hint">Adds up the marks of every question.</small>
+            </div>
+          </div>
+        </section>
+
+        <!-- Questions -->
+        <section class="card form-card">
+          <div class="card-header">
+            <h2>Questions <span class="count" id="questionCount">0</span></h2>
+            <button type="button" class="btn small outline" id="addQuestionBtn"><i class="bx bx-plus"></i>Add question</button>
+          </div>
+
+          <p class="muted help">Type each option, then tick the circle next to the correct answer.</p>
+          <small class="error" id="questionsError"></small>
+
+          <div id="questionList"></div>
+
+          <button type="button" class="btn outline add-bottom" id="addQuestionBottomBtn"><i class="bx bx-plus"></i>Add question</button>
+        </section>
+
+        <!-- Save -->
+        <div class="form-footer">
+          <p class="form-message" id="formMessage" role="status"></p>
+          <div class="form-buttons">
+            <a href="../teacherdashboard/teacherdashboard.html" class="btn outline">Cancel</a>
+            <button type="submit" class="btn" id="saveBtn"><i class="bx bx-save"></i>Save exam</button>
+          </div>
+        </div>
+      </form>
+    </main>
+  </div>
+  <script src="createexam.js"></script>
+</body>
+</html>

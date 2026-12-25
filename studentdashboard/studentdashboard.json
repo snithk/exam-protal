@@ -1,0 +1,98 @@
+{
+  "student": {
+    "name": "Ravi Kumar",
+    "role": "Student",
+    "className": "B.Tech III CSE-A"
+  },
+  "stats": [
+    {
+      "label": "Upcoming exams",
+      "value": "3",
+      "icon": "bx-calendar-event",
+      "color": ""
+    },
+    {
+      "label": "Completed",
+      "value": "12",
+      "icon": "bx-check-circle",
+      "color": "green"
+    },
+    {
+      "label": "Average score",
+      "value": "82%",
+      "icon": "bx-trending-up",
+      "color": "orange"
+    },
+    {
+      "label": "Class rank",
+      "value": "#5",
+      "icon": "bx-trophy",
+      "color": "red"
+    }
+  ],
+  "upcomingExams": [
+    {
+      "exam": "Mid-2",
+      "subject": "Operating Systems",
+      "date": "Today, 10:00 AM",
+      "duration": 60,
+      "status": "Live"
+    },
+    {
+      "exam": "Mid-2",
+      "subject": "DBMS",
+      "date": "14 Dec, 9:30 AM",
+      "duration": 60,
+      "status": "Scheduled"
+    },
+    {
+      "exam": "Online Quiz",
+      "subject": "Computer Networks",
+      "date": "17 Dec, 2:00 PM",
+      "duration": 30,
+      "status": "Scheduled"
+    }
+  ],
+  "notices": [
+    {
+      "title": "Semester-end exam syllabus released",
+      "time": "2 hours ago",
+      "icon": "bx-info-circle",
+      "color": ""
+    },
+    {
+      "title": "Operating Systems Mid-2 starts at 10:00 AM",
+      "time": "Today",
+      "icon": "bx-time-five",
+      "color": "orange"
+    },
+    {
+      "title": "DBMS lab internal results published",
+      "time": "Yesterday",
+      "icon": "bx-check",
+      "color": "green"
+    }
+  ],
+  "results": [
+    {
+      "subject": "Compiler Design",
+      "exam": "Mid-1",
+      "score": 91
+    },
+    {
+      "subject": "Software Engineering",
+      "exam": "Online Quiz",
+      "score": 78
+    },
+    {
+      "subject": "Database Management Systems",
+      "exam": "Lab Internal",
+      "score": 88
+    },
+    {
+      "subject": "Computer Networks",
+      "exam": "Mid-1",
+      "score": 64
+    }
+  ]
+}

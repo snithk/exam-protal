@@ -1,0 +1,27 @@
+/* Only what the teacher Profile adds on top of teacherdashboard.css,
+   myexams.css (dialogs) and profile.css (cards and forms) */
+
+/* the close button in a dialog */
+.icon-btn {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 20px;
+}
+
+.field select {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+}
+.field select:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+.field select.invalid { border-color: var(--danger); }

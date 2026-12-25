@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam Portal — Admin Dashboard</title>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="admindashboard.css">
+</head>
+<body>
+
+  <input type="checkbox" id="menu-toggle" class="menu-toggle">
+
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="brand">E</div>
+          <span>Exam Portal</span>
+        </div>
+        <label for="menu-toggle" class="menu-btn" title="Toggle menu"><i class="bx bx-menu"></i></label>
+        <label for="menu-toggle" class="sidebar-close" title="Close menu"><i class="bx bx-x"></i></label>
+      </div>
+      <ul class="nav">
+        <li><a href="#" class="active" title="Dashboard"><i class="bx bxs-grid-alt"></i><span>Dashboard</span></a></li>
+        <li><a href="#students" title="Students"><i class="bx bx-group"></i><span>Students</span></a></li>
+        <li><a href="#teachers" title="Teachers"><i class="bx bx-chalkboard"></i><span>Teachers</span></a></li>
+        <li><a href="#exams" title="Exams"><i class="bx bx-file"></i><span>Exams</span></a></li>
+        <li><a href="#departments" title="Departments"><i class="bx bx-buildings"></i><span>Departments</span></a></li>
+        <li><a href="#" title="Reports"><i class="bx bx-bar-chart-alt-2"></i><span>Reports</span></a></li>
+        <li><a href="#" title="Settings"><i class="bx bx-cog"></i><span>Settings</span></a></li>
+      </ul>
+      <ul class="nav nav-bottom">
+        <li><a href="../loginand%20registartion/login.html" title="Logout" onclick="localStorage.removeItem('user')"><i class="bx bx-log-out"></i><span>Logout</span></a></li>
+      </ul>
+    </aside>
+
+    <!-- dark layer on mobile; clicking it closes the sidebar -->
+    <label for="menu-toggle" class="backdrop"></label>
+
+    <!-- Main content -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1>Admin dashboard</h1>
+          <p>Overview of users, exams and submissions.</p>
+        </div>
+        <div class="topbar-right">
+          <label class="search">
+            <i class="bx bx-search"></i>
+            <input type="search" id="searchInput" placeholder="Search users or exams" aria-label="Search users or exams">
+          </label>
+          <a href="#" class="icon-btn"><i class="bx bx-bell"></i><span class="dot"></span></a>
+          <div class="profile">
+            <div class="avatar" id="avatar"></div>
+            <div>
+              <p class="name" id="adminName"></p>
+              <p class="role" id="adminRole"></p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Stats -->
+      <section class="stats" id="stats"></section>
+
+      <section class="grid-2">
+        <!-- Every registered student -->
+        <div class="card" id="students">
+          <div class="card-header">
+            <h2>Students <span class="muted" id="studentsCount"></span></h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Roll no</th>
+                  <th>Branch</th>
+                  <th>Year</th>
+                  <th>Submissions</th>
+                </tr>
+              </thead>
+              <tbody id="studentsRows"></tbody>
+            </table>
+          </div>
+          <p class="muted empty" id="studentsEmpty" hidden></p>
+        </div>
+
+        <!-- Departments -->
+        <div class="card" id="departments">
+          <div class="card-header">
+            <h2>B.Tech students by branch</h2>
+          </div>
+          <div class="bars" id="departmentBars"></div>
+        </div>
+      </section>
+
+      <section class="grid-2 full">
+        <!-- Every registered teacher -->
+        <div class="card" id="teachers">
+          <div class="card-header">
+            <h2>Teachers <span class="muted" id="teachersCount"></span></h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Employee ID</th>
+                  <th>Branch</th>
+                  <th>Subject</th>
+                  <th>Qualification</th>
+                  <th>Exams</th>
+                </tr>
+              </thead>
+              <tbody id="teachersRows"></tbody>
+            </table>
+          </div>
+          <p class="muted empty" id="teachersEmpty" hidden></p>
+        </div>
+      </section>
+
+      <section class="grid-2">
+        <!-- Every exam -->
+        <div class="card" id="exams">
+          <div class="card-header">
+            <h2>Exams <span class="muted" id="examsCount"></span></h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Exam</th>
+                  <th>Teacher</th>
+                  <th>Class</th>
+                  <th>Starts</th>
+                  <th>Submissions</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="examsRows"></tbody>
+            </table>
+          </div>
+          <p class="muted empty" id="examsEmpty" hidden></p>
+        </div>
+
+        <!-- Latest submissions -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Recent submissions</h2>
+          </div>
+          <ul class="activity" id="activityList"></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="admindashboard.js"></script>
+</body>
+</html>

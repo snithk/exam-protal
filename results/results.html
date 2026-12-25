@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam Portal — Results</title>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <!-- sidebar, topbar, cards, tables and buttons come from the student dashboard -->
+  <link rel="stylesheet" href="../studentdashboard/studentdashboard.css">
+  <!-- filters and score bars come from My Exams -->
+  <link rel="stylesheet" href="../myexams/myexams.css">
+  <link rel="stylesheet" href="results.css">
+</head>
+<body>
+  <!-- hidden checkbox: remembers whether the sidebar is collapsed / opened -->
+  <input type="checkbox" id="menu-toggle" class="menu-toggle">
+
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="../studentdashboard/studentdashboard.html" class="logo">
+          <span class="brand">E</span>
+          <span class="logo-text">Exam Portal</span>
+        </a>
+        <label for="menu-toggle" class="menu-btn" title="Toggle menu"><i class="bx bx-menu"></i></label>
+        <label for="menu-toggle" class="sidebar-close" title="Close menu"><i class="bx bx-x"></i></label>
+      </div>
+      <ul class="nav">
+        <li><a href="../studentdashboard/studentdashboard.html" title="Dashboard"><i class="bx bxs-grid-alt"></i><span>Dashboard</span></a></li>
+        <li><a href="../myexams/myexams.html" title="My Exams"><i class="bx bx-book-open"></i><span>My Exams</span></a></li>
+        <li><a href="results.html" class="active" aria-current="page" title="Results"><i class="bx bx-bar-chart-alt-2"></i><span>Results</span></a></li>
+        <li><a href="../schedule/schedule.html" title="Schedule"><i class="bx bx-calendar"></i><span>Schedule</span></a></li>
+        <li><a href="../profile/profile.html" title="Profile"><i class="bx bx-user"></i><span>Profile</span></a></li>
+        <li class="nav-bottom"><a href="../loginand%20registartion/login.html" title="Logout" onclick="localStorage.removeItem('user')"><i class="bx bx-log-out"></i><span>Logout</span></a></li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1>Results</h1>
+          <p>How you are doing in each subject and exam.</p>
+        </div>
+        <div class="topbar-right">
+          <a href="#" class="icon-btn" aria-label="Notifications"><i class="bx bx-bell"></i><span class="dot"></span></a>
+          <div class="profile">
+            <div class="avatar" id="avatar"></div>
+            <div class="profile-text">
+              <p class="name" id="studentName"></p>
+              <p class="role" id="studentRole"></p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Stats -->
+      <section class="stats" id="stats"></section>
+
+      <!-- One row per subject, one column per exam type -->
+      <section class="card subject-card">
+        <div class="card-header">
+          <h2>By subject</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr id="subjectHead"></tr></thead>
+            <tbody id="subjectRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Every result -->
+      <section class="card">
+        <div class="card-header completed-header">
+          <h2>All results</h2>
+          <div class="filters">
+            <select id="subjectFilter" aria-label="Filter results by subject"></select>
+            <select id="sortBy" aria-label="Sort results">
+              <option value="newest">Newest first</option>
+              <option value="highest">Highest score</option>
+              <option value="lowest">Lowest score</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Subject</th>
+                <th>Exam</th>
+                <th>Submitted</th>
+                <th>Marks</th>
+                <th>Percentage</th>
+              </tr>
+            </thead>
+            <tbody id="resultRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="results.js"></script>
+</body>
+</html>

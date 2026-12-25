@@ -1,0 +1,7 @@
+/* Only what Results adds on top of studentdashboard.css and myexams.css */
+
+.subject-card { margin-bottom: 20px; }
+
+td { font-variant-numeric: tabular-nums; }
+
+.filters select { min-width: 150px; }

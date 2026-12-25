@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam Portal — Student Dashboard</title>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="studentdashboard.css">
+</head>
+<body>
+  <!-- hidden checkbox: remembers whether the sidebar is collapsed / opened -->
+  <input type="checkbox" id="menu-toggle" class="menu-toggle">
+
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="#" class="logo">
+          <span class="brand">E</span>
+          <span class="logo-text">Exam Portal</span>
+        </a>
+        <label for="menu-toggle" class="menu-btn" title="Toggle menu"><i class="bx bx-menu"></i></label>
+        <label for="menu-toggle" class="sidebar-close" title="Close menu"><i class="bx bx-x"></i></label>
+      </div>
+      <ul class="nav">
+        <li><a href="#" class="active" title="Dashboard"><i class="bx bxs-grid-alt"></i><span>Dashboard</span></a></li>
+        <li><a href="../myexams/myexams.html" title="My Exams"><i class="bx bx-book-open"></i><span>My Exams</span></a></li>
+        <li><a href="../results/results.html" title="Results"><i class="bx bx-bar-chart-alt-2"></i><span>Results</span></a></li>
+        <li><a href="../schedule/schedule.html" title="Schedule"><i class="bx bx-calendar"></i><span>Schedule</span></a></li>
+        <li><a href="../profile/profile.html" title="Profile"><i class="bx bx-user"></i><span>Profile</span></a></li>
+        <li class="nav-bottom"><a href="../loginand%20registartion/login.html" title="Logout" onclick="localStorage.removeItem('user')"><i class="bx bx-log-out"></i><span>Logout</span></a></li>
+      </ul>
+    </aside>
+
+  <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="welcome"></h1>
+          <p>Here's what's happening with your exams.</p>
+        </div>
+        <div class="topbar-right">
+          <a href="#" class="icon-btn"><i class="bx bx-bell"></i><span class="dot"></span></a>
+          <div class="profile">
+            <div class="avatar" id="avatar"></div>
+            <div class="profile-text">
+              <p class="name" id="studentName"></p>
+              <p class="role" id="studentRole"></p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Stats -->
+      <section class="stats" id="stats"></section>
+
+      <section class="grid-2">
+        <!-- Upcoming exams -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Upcoming exams</h2>
+            <a href="../myexams/myexams.html">View all</a>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Exam</th>
+                  <th>Subject</th>
+                  <th>Date</th>
+                  <th>Duration</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="examRows"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Notices -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Notices</h2>
+          </div>
+          <ul class="notice-list" id="noticeList"></ul>
+        </div>
+      </section>
+
+      <!-- Recent results -->
+      <section class="card">
+        <div class="card-header">
+          <h2>Recent results</h2>
+          <a href="../results/results.html">All results</a>
+        </div>
+        <div class="results" id="results"></div>
+      </section>
+  </main>
+  </div>
+  <script src="studentdashboard.js"></script>
+</body>
+</html>

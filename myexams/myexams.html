@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam Portal — My Exams</title>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <!-- sidebar, topbar, cards, tables and buttons come from the student dashboard -->
+  <link rel="stylesheet" href="../studentdashboard/studentdashboard.css">
+  <link rel="stylesheet" href="myexams.css">
+</head>
+<body>
+  <!-- hidden checkbox: remembers whether the sidebar is collapsed / opened -->
+  <input type="checkbox" id="menu-toggle" class="menu-toggle">
+
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="../studentdashboard/studentdashboard.html" class="logo">
+          <span class="brand">E</span>
+          <span class="logo-text">Exam Portal</span>
+        </a>
+        <label for="menu-toggle" class="menu-btn" title="Toggle menu"><i class="bx bx-menu"></i></label>
+        <label for="menu-toggle" class="sidebar-close" title="Close menu"><i class="bx bx-x"></i></label>
+      </div>
+      <ul class="nav">
+        <li><a href="../studentdashboard/studentdashboard.html" title="Dashboard"><i class="bx bxs-grid-alt"></i><span>Dashboard</span></a></li>
+        <li><a href="myexams.html" class="active" aria-current="page" title="My Exams"><i class="bx bx-book-open"></i><span>My Exams</span></a></li>
+        <li><a href="../results/results.html" title="Results"><i class="bx bx-bar-chart-alt-2"></i><span>Results</span></a></li>
+        <li><a href="../schedule/schedule.html" title="Schedule"><i class="bx bx-calendar"></i><span>Schedule</span></a></li>
+        <li><a href="../profile/profile.html" title="Profile"><i class="bx bx-user"></i><span>Profile</span></a></li>
+        <li class="nav-bottom"><a href="../loginand%20registartion/login.html" title="Logout" onclick="localStorage.removeItem('user')"><i class="bx bx-log-out"></i><span>Logout</span></a></li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1>My Exams</h1>
+          <p id="summary"></p>
+        </div>
+        <div class="topbar-right">
+          <a href="#" class="icon-btn" aria-label="Notifications"><i class="bx bx-bell"></i><span class="dot"></span></a>
+          <div class="profile">
+            <div class="avatar" id="avatar"></div>
+            <div class="profile-text">
+              <p class="name" id="studentName"></p>
+              <p class="role" id="studentRole"></p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Exam that is open right now -->
+      <section id="liveExams"></section>
+
+      <!-- Scheduled exams -->
+      <section class="exam-section">
+        <h2 class="section-title">Coming up</h2>
+        <div class="exam-cards" id="scheduledExams"></div>
+      </section>
+
+      <!-- Finished exams -->
+      <section class="card">
+        <div class="card-header completed-header">
+          <h2>Completed</h2>
+          <div class="filters">
+            <label class="search">
+              <i class="bx bx-search"></i>
+              <input type="search" id="searchInput" placeholder="Search subject or exam" aria-label="Search completed exams by subject or exam">
+            </label>
+            <select id="typeFilter" aria-label="Filter completed exams by type"></select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Subject</th>
+                <th>Exam</th>
+                <th>Date</th>
+                <th>Duration</th>
+                <th>Questions</th>
+                <th>Marks</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="completedRows"></tbody>
+          </table>
+        </div>
+        <p class="empty" id="emptyMessage" role="status" hidden>No completed exams match your search.</p>
+      </section>
+    </main>
+  </div>
+
+  <!-- Details of a scheduled exam -->
+  <dialog class="exam-dialog" id="examDialog" aria-labelledby="dialogTitle">
+    <div class="dialog-header">
+      <div>
+        <h2 id="dialogTitle"></h2>
+        <p class="muted" id="dialogDate"></p>
+      </div>
+      <form method="dialog"><button class="icon-btn" aria-label="Close"><i class="bx bx-x"></i></button></form>
+    </div>
+    <dl class="facts" id="dialogFacts"></dl>
+  </dialog>
+
+  <script src="myexams.js"></script>
+</body>
+</html>

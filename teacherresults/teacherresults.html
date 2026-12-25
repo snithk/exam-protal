@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam Portal — Exam Results</title>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <!-- same layout, colours and buttons as the teacher dashboard -->
+  <link rel="stylesheet" href="../teacherdashboard/teacherdashboard.css">
+  <link rel="stylesheet" href="teacherresults.css">
+</head>
+<body>
+  <!-- hidden checkbox that remembers if the sidebar is open/closed -->
+  <input type="checkbox" id="menu-toggle" class="menu-toggle">
+
+  <div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="brand">E</div>
+          <span>Exam Portal</span>
+        </div>
+        <label for="menu-toggle" class="menu-btn" title="Toggle menu"><i class="bx bx-menu"></i></label>
+        <label for="menu-toggle" class="sidebar-close" title="Close menu"><i class="bx bx-x"></i></label>
+      </div>
+      <ul class="nav">
+        <li><a href="../teacherdashboard/teacherdashboard.html" title="Dashboard"><i class="bx bxs-grid-alt"></i><span>Dashboard</span></a></li>
+        <li><a href="../createexam/createexam.html" title="Create Exam"><i class="bx bx-plus-circle"></i><span>Create Exam</span></a></li>
+        <li><a href="#" title="Question Bank"><i class="bx bx-list-plus"></i><span>Question Bank</span></a></li>
+        <li><a href="#" title="Students"><i class="bx bx-group"></i><span>Students</span></a></li>
+        <li><a href="teacherresults.html" class="active" aria-current="page" title="Results"><i class="bx bx-bar-chart-alt-2"></i><span>Results</span></a></li>
+        <li><a href="../teacherprofile/teacherprofile.html" title="Profile"><i class="bx bx-user"></i><span>Profile</span></a></li>
+      </ul>
+      <ul class="nav nav-bottom">
+        <li><a href="../loginand%20registartion/login.html" title="Logout" onclick="localStorage.removeItem('user')"><i class="bx bx-log-out"></i><span>Logout</span></a></li>
+      </ul>
+    </aside>
+
+    <!-- dark layer on mobile; clicking it closes the sidebar -->
+    <label for="menu-toggle" class="backdrop"></label>
+
+    <!-- Main content -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1>Exam results</h1>
+          <p>See who submitted each exam and how they scored.</p>
+        </div>
+        <div class="topbar-right">
+          <div class="profile">
+            <div class="avatar" id="avatar"></div>
+            <div>
+              <p class="name" id="teacherName"></p>
+              <p class="role" id="teacherRole"></p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Shown when the teacher has no exams -->
+      <section class="card" id="noExams" hidden>
+        <p class="muted empty-exams">
+          You haven't created any exams yet. <a href="../createexam/createexam.html">Create your first exam</a>
+        </p>
+      </section>
+
+      <div id="examResults">
+        <!-- Choose an exam -->
+        <section class="card picker-card">
+          <label for="examSelect">Exam</label>
+          <select id="examSelect"></select>
+          <p class="muted" id="examInfo"></p>
+        </section>
+
+        <!-- Stats -->
+        <section class="stats" id="stats"></section>
+
+        <!-- One row per student who submitted -->
+        <section class="card">
+          <div class="card-header">
+            <h2>Submissions</h2>
+            <select id="sortBy" aria-label="Sort submissions">
+              <option value="newest">Newest first</option>
+              <option value="highest">Highest score</option>
+              <option value="lowest">Lowest score</option>
+              <option value="name">Student name</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Roll no</th>
+                  <th>Submitted</th>
+                  <th>Marks</th>
+                  <th>Score</th>
+                </tr>
+              </thead>
+              <tbody id="submissionRows"></tbody>
+            </table>
+          </div>
+          <p class="muted empty-exams" id="noSubmissions" hidden>No one has submitted this exam yet.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="teacherresults.js"></script>
+</body>
+</html>

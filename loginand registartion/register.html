@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam Portal — Register</title>
+  <link rel="stylesheet" href="register.css">
+</head>
+<body>
+  <main class="register-card">
+    <div class="brand">E</div>
+    <h1>Create account</h1>
+    <p class="subtitle">Register to start using the exam portal.</p>
+
+    <div id="registerForm">
+      <div class="field">
+        <label for="name">Full name</label>
+        <input id="name" name="name" type="text" placeholder="Enter your name" required>
+        <small class="error"></small>
+      </div>
+
+      <div class="field">
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" required>
+        <small class="error"></small>
+      </div>
+
+      <div class="field">
+        <label for="rollNo">Roll number</label>
+        <input id="rollNo" name="rollNo" type="text" placeholder="e.g. 22CSE045" required>
+        <small class="error"></small>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="branch">Branch</label>
+          <select id="branch" name="branch" required>
+            <option value="" selected disabled>Select branch</option>
+            <option value="CSE">Computer Science (CSE)</option>
+            <option value="IT">Information Technology (IT)</option>
+            <option value="ECE">Electronics &amp; Communication (ECE)</option>
+            <option value="EEE">Electrical &amp; Electronics (EEE)</option>
+            <option value="MECH">Mechanical (MECH)</option>
+            <option value="CIVIL">Civil (CIVIL)</option>
+            <option value="CHEM">Chemical (CHEM)</option>
+            <option value="AIDS">AI &amp; Data Science (AI&amp;DS)</option>
+          </select>
+          <small class="error"></small>
+        </div>
+
+        <div class="field">
+          <label for="year">Year</label>
+          <select id="year" name="year" required>
+            <option value="" selected disabled>Select year</option>
+            <option value="1">1st year</option>
+            <option value="2">2nd year</option>
+            <option value="3">3rd year</option>
+            <option value="4">4th year</option>
+          </select>
+          <small class="error"></small>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" minlength="8" placeholder="At least 8 characters" required>
+        <small class="error"></small>
+      </div>
+
+      <div class="field">
+        <label for="confirmPassword">Confirm password</label>
+        <input id="confirmPassword" name="confirmPassword" type="password" minlength="8" placeholder="Re-enter password" required>
+        <small class="error"></small>
+      </div>
+
+
+
+      <button type="button" id="registerBtn" onclick="register()">Create account</button>
+    </div>
+
+    <p class="login-link">Already have an account? <a href="login.html">Sign in</a></p>
+  </main>
+  <script type="text/javascript" src="register.js"></script>
+
+</body>
+</html>

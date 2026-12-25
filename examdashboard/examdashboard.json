@@ -1,0 +1,306 @@
+{
+  "exam": {
+    "subject": "Operating Systems",
+    "name": "Mid-2",
+    "className": "B.Tech III CSE-A",
+    "marksPerQuestion": 2,
+    "timeLeft": "42:15"
+  },
+  "student": {
+    "name": "Ravi Kumar",
+    "rollNo": "24CSE024"
+  },
+  "questions": [
+    {
+      "text": "Which part of the operating system stays in main memory at all times?",
+      "options": [
+        "Shell",
+        "Kernel",
+        "Compiler",
+        "Text editor"
+      ]
+    },
+    {
+      "text": "Which data structure stores all the information about a process?",
+      "options": [
+        "Page table",
+        "File control block",
+        "Process control block",
+        "Semaphore"
+      ]
+    },
+    {
+      "text": "Which system call creates a new process in UNIX?",
+      "options": [
+        "exec()",
+        "fork()",
+        "wait()",
+        "exit()"
+      ]
+    },
+    {
+      "text": "Threads of the same process do NOT share which of the following?",
+      "options": [
+        "Code section",
+        "Heap",
+        "Open files",
+        "Stack"
+      ]
+    },
+    {
+      "text": "Which CPU scheduling algorithm can suffer from the convoy effect?",
+      "options": [
+        "First Come First Served",
+        "Round Robin",
+        "Shortest Remaining Time First",
+        "Multilevel feedback queue"
+      ]
+    },
+    {
+      "text": "What happens to Round Robin scheduling when the time quantum is very large?",
+      "options": [
+        "It behaves like SJF",
+        "It behaves like FCFS",
+        "It behaves like priority scheduling",
+        "It causes deadlock"
+      ]
+    },
+    {
+      "text": "Three processes arrive at time 0 in the order P1, P2, P3 with CPU bursts of 24, 3 and 3 ms. What is the average waiting time with FCFS scheduling?",
+      "options": [
+        "3 ms",
+        "17 ms",
+        "10 ms",
+        "27 ms"
+      ]
+    },
+    {
+      "text": "For the same three processes (bursts of 24, 3 and 3 ms, all arriving at time 0), what is the average waiting time with non-preemptive SJF?",
+      "options": [
+        "3 ms",
+        "6 ms",
+        "9 ms",
+        "17 ms"
+      ]
+    },
+    {
+      "text": "Which technique prevents starvation in priority scheduling?",
+      "options": [
+        "Paging",
+        "Aging",
+        "Swapping",
+        "Spooling"
+      ]
+    },
+    {
+      "text": "Turnaround time of a process is equal to:",
+      "options": [
+        "Waiting time + burst time",
+        "Completion time + arrival time",
+        "Burst time − waiting time",
+        "Response time + arrival time"
+      ]
+    },
+    {
+      "text": "What is the part of a program that accesses shared resources called?",
+      "options": [
+        "Entry section",
+        "Critical section",
+        "Exit section",
+        "Remainder section"
+      ]
+    },
+    {
+      "text": "A counting semaphore has the value 7. After 10 wait (P) operations and 4 signal (V) operations, what is its value?",
+      "options": [
+        "0",
+        "1",
+        "3",
+        "7"
+      ]
+    },
+    {
+      "text": "Which of these is NOT a requirement for a critical section solution?",
+      "options": [
+        "Mutual exclusion",
+        "Progress",
+        "Bounded waiting",
+        "Preemption"
+      ]
+    },
+    {
+      "text": "Which of these is NOT a necessary condition for deadlock?",
+      "options": [
+        "Mutual exclusion",
+        "Hold and wait",
+        "Circular wait",
+        "Context switching"
+      ]
+    },
+    {
+      "text": "The Banker's algorithm is used for:",
+      "options": [
+        "Deadlock prevention",
+        "Deadlock avoidance",
+        "Deadlock detection only",
+        "Deadlock recovery"
+      ]
+    },
+    {
+      "text": "In a resource allocation graph with a single instance of each resource type, a cycle means:",
+      "options": [
+        "The system is in a safe state",
+        "A deadlock exists",
+        "There is starvation but no deadlock",
+        "All resources are free"
+      ]
+    },
+    {
+      "text": "A system has 3 processes and each needs at most 2 units of the same resource. What is the minimum number of units that guarantees no deadlock?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
+    },
+    {
+      "text": "Which type of fragmentation can occur with paging?",
+      "options": [
+        "External fragmentation",
+        "Internal fragmentation",
+        "Both internal and external",
+        "Neither"
+      ]
+    },
+    {
+      "text": "The page size is 4 KB. How many bits are needed for the page offset?",
+      "options": [
+        "10",
+        "11",
+        "12",
+        "16"
+      ]
+    },
+    {
+      "text": "Which hardware unit translates logical addresses to physical addresses?",
+      "options": [
+        "ALU",
+        "MMU",
+        "DMA controller",
+        "Control unit"
+      ]
+    },
+    {
+      "text": "What does the Translation Lookaside Buffer (TLB) store?",
+      "options": [
+        "Recently used page table entries",
+        "Recently opened files",
+        "Blocked processes",
+        "Disk blocks"
+      ]
+    },
+    {
+      "text": "When does a page fault occur?",
+      "options": [
+        "The page is corrupted",
+        "The page is not in main memory",
+        "The page is read-only",
+        "The page size is too large"
+      ]
+    },
+    {
+      "text": "Which page replacement algorithm can show Belady's anomaly?",
+      "options": [
+        "LRU",
+        "Optimal",
+        "FIFO",
+        "None of these"
+      ]
+    },
+    {
+      "text": "The reference string is 1, 2, 3, 1, 4 and there are 3 empty frames. How many page faults occur with FIFO?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "2"
+      ]
+    },
+    {
+      "text": "What is thrashing?",
+      "options": [
+        "The CPU runs at full load",
+        "The system spends more time paging than executing",
+        "The disk is full",
+        "Two processes wait for each other"
+      ]
+    },
+    {
+      "text": "Which memory allocation strategy picks the smallest hole that is large enough?",
+      "options": [
+        "First fit",
+        "Best fit",
+        "Worst fit",
+        "Next fit"
+      ]
+    },
+    {
+      "text": "The disk head is at cylinder 50 and the requests are 45, 70 and 20. Which request does SSTF serve first?",
+      "options": [
+        "45",
+        "70",
+        "20",
+        "All together"
+      ]
+    },
+    {
+      "text": "Which disk scheduling algorithm is also known as the elevator algorithm?",
+      "options": [
+        "FCFS",
+        "SSTF",
+        "SCAN",
+        "C-LOOK"
+      ]
+    },
+    {
+      "text": "Which file allocation method can suffer from external fragmentation?",
+      "options": [
+        "Contiguous allocation",
+        "Linked allocation",
+        "Indexed allocation",
+        "None of these"
+      ]
+    },
+    {
+      "text": "In UNIX, which structure stores a file's metadata such as its size and permissions?",
+      "options": [
+        "Superblock",
+        "Inode",
+        "Boot block",
+        "Directory entry"
+      ]
+    }
+  ],
+  "savedAnswers": {
+    "1": "b",
+    "2": "c",
+    "3": "b",
+    "4": "d",
+    "5": "a"
+  },
+  "questionStatus": {
+    "1": "answered",
+    "2": "answered",
+    "3": "answered",
+    "4": "review",
+    "5": "answered",
+    "6": "skipped"
+  },
+  "startQuestion": 7,
+  "instructions": [
+    "Each question has only one correct answer.",
+    "No negative marking.",
+    "The exam submits automatically when the timer ends."
+  ]
+}

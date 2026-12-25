@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam Portal — Teacher Registration</title>
+  <link rel="stylesheet" href="teacherregistration.css">
+</head>
+<body>
+  <main class="register-card">
+    <div class="brand">E</div>
+    <h1>Teacher registration</h1>
+    <p class="subtitle">Create a teacher account to set and manage exams.</p>
+
+    <div id="teacherRegisterForm">
+      <div class="field">
+        <label for="teacherName">Full name</label>
+        <input id="teacherName" name="teacherName" type="text" placeholder="Enter your full name" required>
+        <small class="error"></small>
+      </div>
+
+      <div class="field">
+        <label for="teacherEmail">Email address</label>
+        <input id="teacherEmail" name="teacherEmail" type="email" placeholder="you@teacher.college.edu" required>
+        <small class="error"></small>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="employeeId">Employee ID</label>
+          <input id="employeeId" name="employeeId" type="text" placeholder="e.g. TCH1024" required>
+          <small class="error"></small>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel" placeholder="10-digit number" required>
+          <small class="error"></small>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="department">Branch</label>
+          <select id="department" name="department" required>
+            <option value="" selected disabled>Select branch</option>
+            <option value="CSE">Computer Science (CSE)</option>
+            <option value="IT">Information Technology (IT)</option>
+            <option value="ECE">Electronics &amp; Communication (ECE)</option>
+            <option value="EEE">Electrical &amp; Electronics (EEE)</option>
+            <option value="MECH">Mechanical (MECH)</option>
+            <option value="CIVIL">Civil (CIVIL)</option>
+            <option value="CHEM">Chemical (CHEM)</option>
+            <option value="AIDS">AI &amp; Data Science (AI&amp;DS)</option>
+          </select>
+          <small class="error"></small>
+        </div>
+
+        <div class="field">
+          <label for="subject">Subject</label>
+          <input id="subject" name="subject" type="text" placeholder="e.g. Operating Systems" required>
+          <small class="error"></small>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="qualification">Qualification</label>
+          <select id="qualification" name="qualification" required>
+            <option value="" selected disabled>Select qualification</option>
+            <option value="btech">B.Tech / B.E.</option>
+            <option value="mtech">M.Tech / M.E.</option>
+            <option value="mca">MCA / M.Sc</option>
+            <option value="phd">PhD</option>
+          </select>
+          <small class="error"></small>
+        </div>
+
+        <div class="field">
+          <label for="experience">Experience (years)</label>
+          <input id="experience" name="experience" type="number" min="0" max="50" placeholder="0" required>
+          <small class="error"></small>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="teacherPassword">Password</label>
+        <input id="teacherPassword" name="teacherPassword" type="password" minlength="8" placeholder="At least 8 characters" required>
+        <small class="error"></small>
+      </div>
+
+      <div class="field">
+        <label for="teacherConfirmPassword">Confirm password</label>
+        <input id="teacherConfirmPassword" name="teacherConfirmPassword" type="password" minlength="8" placeholder="Re-enter password" required>
+        <small class="error"></small>
+      </div>
+
+      <label class="checkbox">
+        <input id="terms" name="terms" type="checkbox" required>
+        <span>I confirm the details above are correct.</span>
+      </label>
+
+      <p id="registerMessage" class="register-message"></p>
+
+      <button type="button" id="teacherRegisterBtn" onclick=rigister()>Register as teacher</button>
+    </div>
+
+    <p class="login-link">Already have an account? <a href="login.html">Sign in</a></p>
+  </main>
+  <script src="teacherregistration.js"></script>
+</body>
+</html>

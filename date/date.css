@@ -1,0 +1,102 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #f1f5f9;
+    font-family: Arial, sans-serif;
+}
+
+#month-title {
+    font-size: 28px;
+    color: #1e293b;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+#previousMonth,
+#nextMonth,
+#todayBtn {
+    padding: 10px 18px;
+    margin: 5px;
+    border: none;
+    border-radius: 8px;
+    background: #6366f1;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#previousMonth:hover,
+#nextMonth:hover,
+#todayBtn:hover {
+    background: #4338ca;
+    transform: translateY(-2px);
+}
+
+#weekdays,
+#calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    color:black;
+    width: 420px;
+}
+
+#weekdays {
+    margin-top: 25px;
+    margin-bottom: 12px;
+}
+
+#weekdays div {
+    text-align: center;
+    font-weight: bold;
+    color: #64748b;
+    padding: 10px 0;
+}
+
+#calendar div {
+    min-height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: white;
+    color: #334155;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+}
+
+#calendar div:hover {
+    background: #e0e7ff;
+    color: #4338ca;
+}
+
+#calendar .today {
+    background: #6366f1;
+    color: white;
+    font-weight: bold;
+}
+
+#calendar .empty,
+#calendar .empty:hover {
+    background: none;
+    box-shadow: none;
+    cursor: default;
+}
